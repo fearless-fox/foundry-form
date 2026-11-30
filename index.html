@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Foundry Options</title>
+        <style>
+            :root {
+                --bg-color: #0C0C0E;
+                --text-color: #EDEDE6;
+                --accent-color: #035E7B;
+                --gray-muted: #2F243A;
+                --text-muted: #2F4858;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background-color: #13262F;
+                background-image:
+                    linear-gradient(
+                        rgba(10, 10, 10, 0.4),
+                        rgba(10, 10, 10, 0.4)
+                    ),
+                    url("interviewbg.png");
+                background-size: cover;
+                background-position: center center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+                color: var(--text-color);
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "SARPANCH 400–900", ROCK SALT, RUBIK,
+                    Helvetica, Arial, sans-serif;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            /* Fixed Progress Bar at the top */
+            #progress-bar-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background-color: var(--gray-muted);
+                z-index: 1000;
+            }
+
+            #progress-bar {
+                height: 100%;
+                width: 0%;
+                background-color: var(--accent-color);
+                transition: width 0.4s ease;
+            }
+
+            /* Form Wrapper */
+            .form-container {
+                width: 100%;
+                max-width: 500px;
+                margin-right: auto;
+                padding-left: 7%;
+                position: relative;
+                z-index: 2;
+            }
+
+            form {
+                width: 100%;
+            }
+
+            /* Steps Layout */
+            .step {
+                display: none;
+                opacity: 0;
+                transition: opacity 0.5s ease;
+                flex-direction: column;
+            }
+
+            .step.active {
+                display: flex;
+                opacity: 1;
+            }
+
+            /* Typography & Inputs */
+            label {
+                font-size: 1.8rem;
+                font-weight: 300;
+                line-height: 1.4;
+                margin-bottom: 25px;
+                letter-spacing: -0.02em;
+                min-height: 2.8rem;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea {
+                width: 100%;
+                background: transparent;
+                border: none;
+                border-bottom: 2px solid var(--gray-muted);
+                color: var(--text-color);
+                font-size: 1.5rem;
+                padding: 10px 0;
+                outline: none;
+                transition: border-color 0.3s ease;
+            }
+
+            input[type="text"]:focus,
+            input[type="email"]:focus,
+            textarea:focus {
+                border-color: var(--accent-color);
+            }
+
+            textarea {
+                height: 100px;
+                resize: none;
+                font-size: 1.2rem;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+            /* Inline Help Hints */
+            .hint {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-top: 10px;
+            }
+
+            /* Controls / Dynamic Buttons */
+            .controls {
+                margin-top: 25px;
+                display: flex;
+                gap: 15px;
+            }
+
+            .opt-btn {
+                background: transparent;
+                border: 1px solid var(--gray-muted);
+                color: var(--text-color);
+                padding: 12px 24px;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .opt-btn:hover,
+            .opt-btn.selected {
+                border-color: var(--accent-color);
+                color: var(--accent-color);
+                background: rgba(0, 238, 255, 0.03);
+            }
+
+            /* Bottom Fixed Navigation Layout */
+            .nav-container {
+                position: fixed;
+                bottom: 40px;
+                right: 40px;
+                display: flex;
+                gap: 20px;
+                z-index: 900;
+            }
+
+            .nav-btn {
+                background: transparent;
+                border: none;
+                color: var(--text-muted);
+                font-size: 1rem;
+                cursor: pointer;
+                padding: 10px;
+                transition: color 0.2s ease;
+            }
+
+            .nav-btn:hover {
+                color: var(--text-color);
+            }
+
+            #next-btn {
+                color: var(--accent-color);
+                font-weight: 600;
+            }
+
+            /* Success Step Specifics */
+            #success-step h2 {
+                font-size: 2.5rem;
+                font-weight: 300;
+                color: var(--accent-color);
+                margin-bottom: 15px;
+            }
+
+            #success-step p {
+                color: var(--text-muted);
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div class="form-container">
+            <form
+                id="foundryoptions"
+                action="https://formspree.io/f/xgakjorw"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <div class="step active">
+                    <label>First, what should we call you?</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Full Name for shipping"
+                        required
+                        autocomplete="off"
+                    />
+                    <div class="hint">Press ENTER or click Next</div>
+                </div>
+
+                <div class="step">
+                    <label>Where can we drop a line back to?</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="email adress youd like the invoice sent to"
+                        required
+                        autocomplete="off"
+                    />
+                    <div class="hint">Press ENTER or click Next</div>
+                </div>
+
+
+// the options for the metal prints go here but presented in the same fashion. i.e. presented one at a time and a slow typed out message. so like first question
+//"what surface do you prefer?" with a drop down showing photo examples of each option. then once they select a surface that fades away and "what presentation suits your needs?"
+//list of unframed options and an option called framed if framed then "what frame do you prefer?" photos of frames with detail (the ones i screen shotted)
+//etc and so on.
+//--below are the options we have available.
+//--i already set up formspree and this version is pointed at the correct form.
+//--once finished please push to github the repo is called foundry form.
+
+
+//Surfaces: High Gloss, Mid-Gloss (+$3.90), Satin.
+//Presentations (unframed):No Float Mount, Large Stainless Posts (+$52.64), Black 3/4&quot; Standout Mount.
+//Frames (5): Modern Metal Slim Float — Black, Modern Metal Slim Float — Dark Pewter, Black Metal Wide, Dark Pewter Metal Wide, Silver Metal Wide.
+//Corners: Sharp Square, or 1/8&quot; Rounded (+$3.00, not on Standout or Wide Metal).
+//Signed Edition: +$99 on any print. Black or Bronze ink
+
+
+                <div class="step">
+                    <label
+                        >Join our insiders club and never miss out on new
+                        drops?</label
+                    >
+                    <input
+                        type="hidden"
+                        name="mailing_list"
+                        id="mailing-list-value"
+                        value="no"
+                    />
+                    <div class="controls">
+                        <button type="button" class="opt-btn" data-value="yes">
+                            HELL YES!
+                        </button>
+                        <button type="button" class="opt-btn" data-value="no">
+                            That doesn't sound cool 🤥
+                        </button>
+                    </div>
+                </div>
+// currently i do not think this mailing list button works, please correct that
+
+                    <div class="hint">Click Submit below when ready.</div>
+                    <div class="controls">
+                        <button
+                            type="submit"
+                            class="opt-btn"
+                            style="
+                                border-color: var(--accent-color);
+                                color: var(--accent-color);
+                            "
+                        >
+                            Pour the Crucible
+                        </button>
+                    </div>
+                </div>
+
+                <div id="success-step" class="step">
+                    <h2>Transmission Received.</h2>
+                    <p>
+                        Thanks for supporting FUAX. I will submit you upgrades and send the payment link as soon as I can.
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="nav-container">
+            <button
+                type="button"
+                id="prev-btn"
+                class="nav-btn"
+                style="display: none"
+            >
+                &larr; Back
+            </button>
+            <button type="button" id="next-btn" class="nav-btn">
+                Next &rarr;
+            </button>
+        </div>
+
+        <script>
+            const form = document.getElementById("contact-form");
+            const steps = Array.from(
+                document.querySelectorAll(".step, #success-step"),
+            );
+            const progressBar = document.getElementById("progress-bar");
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+            const fileInput = document.getElementById("project-file");
+            const fileNameDisplay = document.getElementById("file-name");
+
+            let currentStepIdx = 0;
+            const typingSpeed = 20;
+
+            // Simple UI listener to output chosen image name
+            if (fileInput) {
+                fileInput.addEventListener("change", (e) => {
+                    if (e.target.files.length > 0) {
+                        fileNameDisplay.innerText = `Selected: ${e.target.files[0].name}`;
+                    } else {
+                        fileNameDisplay.innerText = "";
+                    }
+                });
+            }
+
+            function typeWriter(element, text, callback) {
+                element.innerHTML = "";
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, typingSpeed);
+                    } else if (callback) {
+                        callback();
+                    }
+                }
+                type();
+            }
+
+            function updateProgress() {
+                const totalSteps =
+                    steps.filter((step) => step.id !== "success-step").length -
+                    1;
+                let percentage = (currentStepIdx / totalSteps) * 100;
+                if (percentage > 100) percentage = 100;
+
+                progressBar.style.width = `${percentage}%`;
+
+                if (
+                    currentStepIdx === 0 ||
+                    steps[currentStepIdx].id === "success-step"
+                ) {
+                    prevBtn.style.display = "none";
+                } else {
+                    prevBtn.style.display = "inline-block";
+                }
+
+                if (
+                    currentStepIdx === steps.length - 1 ||
+                    steps[currentStepIdx].id === "success-step"
+                ) {
+                    nextBtn.style.display = "none";
+                } else {
+                    nextBtn.style.display = "inline-block";
+                }
+            }
+
+            function showStep(idx) {
+                steps.forEach((step, i) => {
+                    if (i === idx) {
+                        step.classList.add("active");
+
+                        const label = step.querySelector("label");
+                        const input = step.querySelector(
+                            "input:not([type='file']), textarea",
+                        );
+                        const controls = step.querySelector(".controls");
+                        const uploadBox = step.querySelector(
+                            ".file-upload-wrapper",
+                        );
+
+                        if (step.id === "success-step") {
+                            progressBar.style.display = "none";
+                        } else {
+                            progressBar.style.display = "block";
+                        }
+
+                        if (label) {
+                            if (!label.hasAttribute("data-text")) {
+                                label.setAttribute(
+                                    "data-text",
+                                    label.innerText,
+                                );
+                            }
+
+                            const fullText = label.getAttribute("data-text");
+
+                            if (input) input.style.opacity = "0";
+                            if (uploadBox) uploadBox.style.opacity = "0";
+                            if (controls) controls.style.opacity = "0";
+
+                            typeWriter(label, fullText, () => {
+                                if (input && input.type !== "hidden") {
+                                    input.style.transition =
+                                        "opacity 0.4s ease";
+                                    input.style.opacity = "1";
+                                    input.focus();
+                                }
+                                if (uploadBox) {
+                                    uploadBox.style.transition =
+                                        "opacity 0.4s ease";
+                                    uploadBox.style.opacity = "1";
+                                }
+                                if (controls) {
+                                    controls.style.transition =
+                                        "opacity 0.4s ease";
+                                    controls.style.opacity = "1";
+                                }
+                            });
+                        }
+                    } else {
+                        step.classList.remove("active");
+                    }
+                });
+
+                currentStepIdx = idx;
+                updateProgress();
+            }
+
+            function navigateNext() {
+                const currentStep = steps[currentStepIdx];
+                const currentInput = currentStep.querySelector(
+                    "input[required], textarea[required]",
+                );
+
+                if (currentInput && !currentInput.checkValidity()) {
+                    currentInput.reportValidity();
+                    return;
+                }
+
+                if (currentStepIdx < steps.length - 1) {
+                    showStep(currentStepIdx + 1);
+                }
+            }
+
+            function navigatePrev() {
+                if (currentStepIdx > 0) {
+                    showStep(currentStepIdx - 1);
+                }
+            }
+
+            nextBtn.addEventListener("click", navigateNext);
+            prevBtn.addEventListener("click", navigatePrev);
+
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    if (
+                        e.target.tagName === "TEXTAREA" ||
+                        e.target.type === "file"
+                    ) {
+                        return;
+                    }
+                    e.preventDefault();
+                    navigateNext();
+                }
+            });
+
+            document.querySelectorAll(".opt-btn").forEach((btn) => {
+                if (btn.type !== "submit") {
+                    btn.addEventListener("click", (e) => {
+                        const val = e.target.getAttribute("data-value");
+                        const hiddenInput = e.target
+                            .closest(".step")
+                            .querySelector('input[type="hidden"]');
+
+                        if (hiddenInput) {
+                            hiddenInput.value = val;
+                        }
+
+                        e.target
+                            .closest(".controls")
+                            .querySelectorAll(".opt-btn")
+                            .forEach((b) => b.classList.remove("selected"));
+                        e.target.classList.add("selected");
+
+                        setTimeout(() => {
+                            navigateNext();
+                        }, 200);
+                    });
+                }
+            });
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const data = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: { Accept: "application/json" },
+                    });
+
+                    if (response.ok) {
+                        const successIdx = steps.findIndex(
+                            (step) => step.id === "success-step",
+                        );
+                        if (successIdx !== -1) {
+                            showStep(successIdx);
+                        } else {
+                            showStep(steps.length - 1);
+                        }
+                        form.reset();
+                        if (fileNameDisplay) fileNameDisplay.innerText = "";
+                    } else {
+                        const errorData = await response.json();
+                        alert(
+                            errorData.errors
+                                ? errorData.errors
+                                      .map((err) => err.message)
+                                      .join(", ")
+                                : "Submission failed. File upload may require a premium account tier.",
+                        );
+                    }
+                } catch (error) {
+                    alert("An error occurred while sending your message.");
+                }
+            });
+
+            // Initialize Form Flow
+            showStep(0);
+        </script>
+    </body>
+</html>
