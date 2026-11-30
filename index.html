@@ -6,11 +6,11 @@
         <title>Foundry Options</title>
         <style>
             :root {
-                --bg-color: #0C0C0E;
-                --text-color: #EDEDE6;
-                --accent-color: #035E7B;
-                --gray-muted: #2F243A;
-                --text-muted: #2F4858;
+                --bg-color: #0c0c0e;
+                --text-color: #edede6;
+                --accent-color: #035e7b;
+                --gray-muted: #2f243a;
+                --text-muted: #2f4858;
             }
 
             * {
@@ -20,7 +20,7 @@
             }
 
             body {
-                background-color: #13262F;
+                background-color: #13262f;
                 background-image:
                     linear-gradient(
                         rgba(10, 10, 10, 0.4),
@@ -99,6 +99,7 @@
 
             input[type="text"],
             input[type="email"],
+            input[type="tel"],
             textarea {
                 width: 100%;
                 background: transparent;
@@ -113,6 +114,7 @@
 
             input[type="text"]:focus,
             input[type="email"]:focus,
+            input[type="tel"]:focus,
             textarea:focus {
                 border-color: var(--accent-color);
             }
@@ -123,6 +125,75 @@
                 font-size: 1.2rem;
                 line-height: 1.6;
                 margin-bottom: 15px;
+            }
+
+            /* Dropdowns — same voice as the inputs, Formspree-style */
+            select {
+                width: 100%;
+                background-color: transparent;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23EDEDE6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+                background-position: right 0.25rem center;
+                background-repeat: no-repeat;
+                background-size: 1.5em 1.5em;
+                border: none;
+                border-bottom: 2px solid var(--gray-muted);
+                color: var(--text-color);
+                font-size: 1.5rem;
+                padding: 10px 2rem 10px 0;
+                outline: none;
+                cursor: pointer;
+                appearance: none;
+                transition: border-color 0.3s ease;
+            }
+
+            select:focus {
+                border-color: var(--accent-color);
+            }
+
+            select option {
+                background-color: #13262f;
+                color: var(--text-color);
+                font-size: 1rem;
+            }
+
+            select option:disabled {
+                color: var(--text-muted);
+            }
+
+            /* Option detail line + preview photo under a dropdown */
+            .opt-desc {
+                font-size: 0.95rem;
+                color: var(--text-color);
+                opacity: 0.85;
+                line-height: 1.5;
+                margin-top: 15px;
+                min-height: 1.4rem;
+            }
+
+            .preview {
+                margin-top: 15px;
+                max-width: 100%;
+                border: 1px solid var(--gray-muted);
+                display: none;
+            }
+
+            .preview.visible {
+                display: block;
+            }
+
+            .sub-field {
+                margin-top: 20px;
+            }
+
+            .sub-field label {
+                font-size: 1.1rem;
+                min-height: 0;
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .sub-field select {
+                font-size: 1.2rem;
             }
 
             /* Inline Help Hints */
@@ -154,6 +225,37 @@
                 border-color: var(--accent-color);
                 color: var(--accent-color);
                 background: rgba(0, 238, 255, 0.03);
+            }
+
+            /* Order review */
+            .review-box {
+                border: 1px solid var(--gray-muted);
+                padding: 20px;
+                margin-top: 10px;
+                font-size: 1rem;
+                line-height: 1.9;
+            }
+
+            .review-box .row {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+            }
+
+            .review-box .row span:first-child {
+                color: var(--text-muted);
+            }
+
+            .review-box .total {
+                border-top: 1px solid var(--gray-muted);
+                margin-top: 12px;
+                padding-top: 12px;
+                font-size: 1.3rem;
+            }
+
+            .review-box .total span:last-child {
+                color: var(--accent-color);
+                font-weight: 600;
             }
 
             /* Bottom Fixed Navigation Layout */
@@ -236,22 +338,158 @@
                     <div class="hint">Press ENTER or click Next</div>
                 </div>
 
+                <div class="step">
+                    <label>Which photograph do you want on metal?</label>
+                    <select name="photo" id="photo-select" required>
+                        <option value="" disabled selected>Choose a photo…</option>
+                        <option value="001">Photo 001</option>
+                        <option value="002">Photo 002</option>
+                        <option value="003">Photo 003</option>
+                        <option value="004">Photo 004</option>
+                        <option value="014">Photo 014</option>
+                        <option value="017">Photo 017</option>
+                        <option value="020">Photo 020</option>
+                        <option value="027">Photo 027</option>
+                        <option value="032">Photo 032</option>
+                        <option value="035">Photo 035</option>
+                        <option value="062">Photo 062</option>
+                        <option value="070">Photo 070</option>
+                        <option value="073">Photo 073</option>
+                    </select>
+                    <div class="hint">Photo 007 is the panoramic epic print — email me about that one separately.</div>
+                </div>
 
-// the options for the metal prints go here but presented in the same fashion. i.e. presented one at a time and a slow typed out message. so like first question
-//"what surface do you prefer?" with a drop down showing photo examples of each option. then once they select a surface that fades away and "what presentation suits your needs?"
-//list of unframed options and an option called framed if framed then "what frame do you prefer?" photos of frames with detail (the ones i screen shotted)
-//etc and so on.
-//--below are the options we have available.
-//--i already set up formspree and this version is pointed at the correct form.
-//--once finished please push to github the repo is called foundry form.
+                <div class="step">
+                    <label>What size?</label>
+                    <select name="size" id="size-select" required>
+                        <option value="" disabled selected>Choose a size…</option>
+                        <option value="8x10">8&times;10 — $38.99</option>
+                        <option value="12x18">12&times;18 — $89.93</option>
+                        <option value="16x20">16&times;20 — $133.13</option>
+                        <option value="20x30">20&times;30 — $247.50</option>
+                    </select>
+                    <div class="hint">Prices are the print alone, before surface, presentation, or frame.</div>
+                </div>
 
+                <div class="step">
+                    <label>What surface do you prefer?</label>
+                    <select name="surface" id="surface-select" required>
+                        <option value="" disabled selected>Choose a surface…</option>
+                        <option value="high-gloss">High Gloss — included</option>
+                        <option value="mid-gloss">Mid-Gloss — +$3.90</option>
+                        <option value="satin">Satin — included</option>
+                    </select>
+                    <div class="opt-desc" id="surface-desc"></div>
+                </div>
 
-//Surfaces: High Gloss, Mid-Gloss (+$3.90), Satin.
-//Presentations (unframed):No Float Mount, Large Stainless Posts (+$52.64), Black 3/4&quot; Standout Mount.
-//Frames (5): Modern Metal Slim Float — Black, Modern Metal Slim Float — Dark Pewter, Black Metal Wide, Dark Pewter Metal Wide, Silver Metal Wide.
-//Corners: Sharp Square, or 1/8&quot; Rounded (+$3.00, not on Standout or Wide Metal).
-//Signed Edition: +$99 on any print. Black or Bronze ink
+                <div class="step">
+                    <label>What presentation suits your needs?</label>
+                    <select name="presentation" id="presentation-select" required>
+                        <option value="" disabled selected>Choose a presentation…</option>
+                        <option value="no-float">No Float Mount — included</option>
+                        <option value="posts">Large Stainless Posts — +$52.64</option>
+                        <option value="standout" data-price-key="standout">Black 3/4&quot; Standout Mount</option>
+                        <option value="framed">Framed — pick a frame next</option>
+                    </select>
+                    <div class="opt-desc" id="presentation-desc"></div>
+                    <img class="preview" id="presentation-preview" alt="" />
+                    <div class="hint">Standout and frame prices depend on size — your total shows at the end.</div>
+                </div>
 
+                <div class="step" id="frame-step">
+                    <label>What frame do you prefer?</label>
+                    <select name="frame" id="frame-select">
+                        <option value="" disabled selected>Choose a frame…</option>
+                        <option value="slim-float-black" data-price-key="slim">Modern Metal Slim Float — Black</option>
+                        <option value="slim-float-pewter" data-price-key="slim">Modern Metal Slim Float — Dark Pewter</option>
+                        <option value="wide-black" data-price-key="wide">Black Metal — Wide</option>
+                        <option value="wide-pewter" data-price-key="wide">Dark Pewter Metal — Wide</option>
+                        <option value="wide-silver" data-price-key="wide">Silver Metal — Wide</option>
+                    </select>
+                    <div class="opt-desc" id="frame-desc"></div>
+                    <img class="preview" id="frame-preview" alt="" />
+                </div>
+
+                <div class="step">
+                    <label>Sharp Square, or rounded corners?</label>
+                    <select name="corners" id="corners-select" required>
+                        <option value="" disabled selected>Choose corners…</option>
+                        <option value="sharp">Sharp Square — included</option>
+                        <option value="rounded">1/8&quot; Rounded — +$3.00</option>
+                    </select>
+                    <div class="opt-desc" id="corners-desc"></div>
+                </div>
+
+                <div class="step">
+                    <label>Signed Edition?</label>
+                    <select name="signed" id="signed-select" required>
+                        <option value="" disabled selected>Choose…</option>
+                        <option value="no">No thanks</option>
+                        <option value="yes-black">Yes — Black ink (+$99)</option>
+                        <option value="yes-bronze">Yes — Bronze ink (+$99)</option>
+                    </select>
+                    <div class="opt-desc">Signed in my hand on the print itself, +$99 on any print.</div>
+                    <div class="sub-field" id="sig-details" style="display: none">
+                        <label for="sig-location">Where should the signature go?</label>
+                        <select name="signature_location" id="sig-location">
+                            <option value="front-lower-left">Front — lower left</option>
+                            <option value="front-lower-right">Front — lower right</option>
+                            <option value="back-lower-left">Back — lower left</option>
+                            <option value="back-lower-right">Back — lower right</option>
+                        </select>
+                        <label for="sig-width" style="margin-top: 20px">How wide?</label>
+                        <select name="signature_width" id="sig-width">
+                            <option value='2"'>2&quot;</option>
+                            <option value='3"'>3&quot;</option>
+                            <option value='4"'>4&quot;</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <label>How many?</label>
+                    <select name="quantity" id="quantity-select" required>
+                        <option value="" disabled selected>Choose a count…</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                    <div class="hint">Pick the number of prints you'd like to order.</div>
+                </div>
+
+                <div class="step">
+                    <label>How should it ship?</label>
+                    <select name="shipping" id="shipping-select" required>
+                        <option value="" disabled selected>Choose shipping…</option>
+                        <option value="economy">Economy — $7.99 (3–10 days)</option>
+                        <option value="standard">Standard — $11.99 (2–5 days)</option>
+                    </select>
+                    <div class="hint">US only, no sales tax. Shipping is per order, not per print. Made to order — about 2–3 business days unframed, 6–7 framed.</div>
+                </div>
+
+                <div class="step">
+                    <label>Where's it going?</label>
+                    <textarea
+                        name="delivery_address"
+                        placeholder="Full delivery address"
+                        required
+                    ></textarea>
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Phone (optional — only if the carrier needs it)"
+                        autocomplete="off"
+                    />
+                </div>
+
+                <div class="step">
+                    <label>Anything else?</label>
+                    <textarea
+                        name="order_notes"
+                        placeholder="Special requests, hanging plans, anything I should know (optional)"
+                    ></textarea>
+                    <div class="hint">Press ENTER or click Next</div>
+                </div>
 
                 <div class="step">
                     <label
@@ -273,9 +511,13 @@
                         </button>
                     </div>
                 </div>
-// currently i do not think this mailing list button works, please correct that
 
-                    <div class="hint">Click Submit below when ready.</div>
+                <div class="step" id="review-step">
+                    <label>Here's your order.</label>
+                    <div class="review-box" id="review-box"></div>
+                    <input type="hidden" name="order_summary" id="order-summary-value" value="" />
+                    <input type="hidden" name="order_total" id="order-total-value" value="" />
+                    <div class="hint">Estimated total — I'll send the payment link and confirm the final price by email.</div>
                     <div class="controls">
                         <button
                             type="submit"
@@ -314,30 +556,201 @@
         </div>
 
         <script>
-            const form = document.getElementById("contact-form");
+            const form = document.getElementById("foundryoptions");
             const steps = Array.from(
                 document.querySelectorAll(".step, #success-step"),
             );
             const progressBar = document.getElementById("progress-bar");
             const prevBtn = document.getElementById("prev-btn");
             const nextBtn = document.getElementById("next-btn");
-            const fileInput = document.getElementById("project-file");
-            const fileNameDisplay = document.getElementById("file-name");
 
             let currentStepIdx = 0;
             const typingSpeed = 20;
 
-            // Simple UI listener to output chosen image name
-            if (fileInput) {
-                fileInput.addEventListener("change", (e) => {
-                    if (e.target.files.length > 0) {
-                        fileNameDisplay.innerText = `Selected: ${e.target.files[0].name}`;
-                    } else {
-                        fileNameDisplay.innerText = "";
-                    }
+            /* ---------- Prices (sell = Bay cost x 1.5, verified Nov 28, 2026) ---------- */
+            const BASE = { "8x10": 38.99, "12x18": 89.93, "16x20": 133.13, "20x30": 247.5 };
+            const STANDOUT = { "8x10": 66.18, "12x18": 142.04, "16x20": 188.25, "20x30": 356.28 };
+            const SLIM = { "8x10": 123.81, "12x18": 231.15, "16x20": 302.58, "20x30": 482.94 };
+            const WIDE = { "8x10": 166.92, "12x18": 258.48, "16x20": 318.59, "20x30": 482.34 };
+            const SHIP = { economy: 7.99, standard: 11.99 };
+            const MID_GLOSS = 3.9;
+            const POSTS = 52.64;
+            const ROUNDED = 3.0;
+            const SIGNED = 99;
+
+            const money = (n) => "$" + n.toFixed(2);
+
+            function val(id) {
+                const el = document.getElementById(id);
+                return el ? el.value : "";
+            }
+
+            function labelOf(id) {
+                const el = document.getElementById(id);
+                if (!el || !el.selectedOptions.length) return "";
+                return el.selectedOptions[0].textContent;
+            }
+
+            function isFramed() {
+                return val("presentation-select") === "framed";
+            }
+
+            function isWideFrame() {
+                const f = val("frame-select");
+                return f === "wide-black" || f === "wide-pewter" || f === "wide-silver";
+            }
+
+            function roundedAllowed() {
+                return val("presentation-select") !== "standout" && !isWideFrame();
+            }
+
+            /* Print price for the chosen size + presentation/frame (table totals, not add-on sums) */
+            function printPrice() {
+                const size = val("size-select");
+                if (!size) return 0;
+                if (isFramed()) {
+                    const f = val("frame-select");
+                    if (!f) return 0;
+                    return isWideFrame() ? WIDE[size] : SLIM[size];
+                }
+                if (val("presentation-select") === "standout") return STANDOUT[size];
+                return BASE[size];
+            }
+
+            function calcTotal() {
+                const size = val("size-select");
+                const qty = parseInt(val("quantity-select") || "1", 10);
+                let perPrint = printPrice();
+                if (val("surface-select") === "mid-gloss") perPrint += MID_GLOSS;
+                if (val("presentation-select") === "posts") perPrint += POSTS;
+                if (val("corners-select") === "rounded" && roundedAllowed()) perPrint += ROUNDED;
+                if (val("signed-select") && val("signed-select") !== "no") perPrint += SIGNED;
+                const shipping = SHIP[val("shipping-select")] || 0;
+                return { perPrint: perPrint, total: perPrint * qty + shipping, shipping: shipping, qty: qty };
+            }
+
+            /* ---------- Option descriptions + preview photos ---------- */
+            const SURFACE_DESC = {
+                "high-gloss": "High Gloss: brilliant white, unsurpassed detail and vibrance.",
+                "mid-gloss": "Mid-Gloss: same colour as High Gloss, less glare. +$3.90",
+                satin: "Satin: smooth, even, minimal glare.",
+            };
+
+            const PRESENTATION_DESC = {
+                "no-float": "Just the metal print. No hangers or holes — you mount it your way.",
+                posts: "Large Stainless Posts: four 1\" steel posts, print pre-drilled in each corner. +$52.64",
+                standout: "Black 3/4\" Standout Mount: a thick, lightweight 3/4\" backing, clean contemporary look, ready to hang with a keyhole hanger in the back.",
+                framed: "Framed: your print set into a gallery frame. Pick the frame next.",
+            };
+
+            const PRESENTATION_IMG = {
+                "no-float": "assets/presentation/no-float.png",
+                posts: "assets/presentation/posts.png",
+                standout: "assets/presentation/standout.png",
+                framed: "",
+            };
+
+            const FRAME_DESC = {
+                "slim-float-black": "Modern Metal Slim Float — Black: the print floats 1/4\" inside the frame.",
+                "slim-float-pewter": "Modern Metal Slim Float — Dark Pewter: the print floats 1/4\" inside the frame.",
+                "wide-black": "Black Metal — Wide: a wide, sleek black moulding, gallery quality.",
+                "wide-pewter": "Dark Pewter Metal — Wide: a wide, sleek dark pewter moulding, gallery quality.",
+                "wide-silver": "Silver Metal — Wide: a wide, sleek silver moulding, gallery quality.",
+            };
+
+            const FRAME_IMG = {
+                "slim-float-black": "assets/frames/slim-float-black.png",
+                "slim-float-pewter": "assets/frames/slim-float-pewter.png",
+                "wide-black": "assets/frames/wide-black.png",
+                "wide-pewter": "assets/frames/wide-pewter.png",
+                "wide-silver": "assets/frames/wide-silver.png",
+            };
+
+            function setPreview(imgEl, src) {
+                if (src) {
+                    imgEl.src = src;
+                    imgEl.classList.add("visible");
+                } else {
+                    imgEl.removeAttribute("src");
+                    imgEl.classList.remove("visible");
+                }
+            }
+
+            /* Show the size-dependent price inside the Standout / frame option labels */
+            function refreshPricedLabels() {
+                const size = val("size-select");
+                if (!size) return;
+                const pres = document.getElementById("presentation-select");
+                const standoutOpt = pres.querySelector('option[value="standout"]');
+                if (standoutOpt) {
+                    standoutOpt.textContent =
+                        "Black 3/4\" Standout Mount — " + money(STANDOUT[size]) + " total";
+                }
+                const frame = document.getElementById("frame-select");
+                frame.querySelectorAll("option[data-price-key]").forEach((opt) => {
+                    const table = opt.getAttribute("data-price-key") === "slim" ? SLIM : WIDE;
+                    const base = opt.textContent.split(" — ")[0];
+                    opt.textContent = base + " — " + money(table[size]) + " total";
                 });
             }
 
+            function refreshCorners() {
+                const sel = document.getElementById("corners-select");
+                const roundedOpt = sel.querySelector('option[value="rounded"]');
+                const desc = document.getElementById("corners-desc");
+                if (roundedAllowed()) {
+                    roundedOpt.disabled = false;
+                    desc.textContent = "";
+                } else {
+                    roundedOpt.disabled = true;
+                    if (sel.value === "rounded") sel.value = "sharp";
+                    desc.textContent =
+                        "Rounded corners aren't available with the Standout Mount or Wide Metal frames — Sharp Square it is.";
+                }
+            }
+
+            function refreshSigned() {
+                const signed = val("signed-select");
+                document.getElementById("sig-details").style.display =
+                    signed && signed !== "no" ? "block" : "none";
+            }
+
+            /* ---------- Review step ---------- */
+            function renderReview() {
+                const t = calcTotal();
+                const rows = [];
+                const add = (k, v) => {
+                    if (v) rows.push('<div class="row"><span>' + k + '</span><span>' + v + "</span></div>");
+                };
+                add("Name", form.elements["name"].value);
+                add("Email", form.elements["email"].value);
+                add("Photo", val("photo-select") ? "Photo " + val("photo-select") : "");
+                add("Size", labelOf("size-select").split(" — ")[0]);
+                add("Surface", labelOf("surface-select").split(" — ")[0]);
+                add("Presentation", labelOf("presentation-select").split(" — ")[0]);
+                if (isFramed()) add("Frame", labelOf("frame-select").split(" — ")[0]);
+                add("Corners", labelOf("corners-select").split(" — ")[0]);
+                if (val("signed-select") && val("signed-select") !== "no") {
+                    add("Signed", labelOf("signed-select").split(" (")[0]);
+                    add("Signature", labelOf("sig-location") + ", " + labelOf("sig-width") + " wide");
+                }
+                add("Quantity", String(t.qty));
+                add("Shipping", labelOf("shipping-select").split(" (")[0]);
+                add("Print", money(t.perPrint) + (t.qty > 1 ? " × " + t.qty : ""));
+                add("Shipping", money(t.shipping));
+                rows.push(
+                    '<div class="row total"><span>Estimated total</span><span>' +
+                        money(t.total) +
+                        "</span></div>",
+                );
+                document.getElementById("review-box").innerHTML = rows.join("");
+                document.getElementById("order-total-value").value = money(t.total);
+                document.getElementById("order-summary-value").value = rows
+                    .map((r) => r.replace(/<[^>]+>/g, "").trim())
+                    .join(" | ");
+            }
+
+            /* ---------- Step flow ---------- */
             function typeWriter(element, text, callback) {
                 element.innerHTML = "";
                 let i = 0;
@@ -381,18 +794,19 @@
                 }
             }
 
+            function stepSkipped(idx) {
+                /* Frame step only exists when the customer chose Framed */
+                return steps[idx].id === "frame-step" && !isFramed();
+            }
+
             function showStep(idx) {
                 steps.forEach((step, i) => {
                     if (i === idx) {
                         step.classList.add("active");
 
                         const label = step.querySelector("label");
-                        const input = step.querySelector(
-                            "input:not([type='file']), textarea",
-                        );
-                        const controls = step.querySelector(".controls");
-                        const uploadBox = step.querySelector(
-                            ".file-upload-wrapper",
+                        const fields = step.querySelectorAll(
+                            "input:not([type='hidden']), textarea, select, .controls, .preview, .opt-desc, .sub-field",
                         );
 
                         if (step.id === "success-step") {
@@ -400,6 +814,9 @@
                         } else {
                             progressBar.style.display = "block";
                         }
+
+                        if (step.id === "frame-step") refreshPricedLabels();
+                        if (step.id === "review-step") renderReview();
 
                         if (label) {
                             if (!label.hasAttribute("data-text")) {
@@ -411,27 +828,17 @@
 
                             const fullText = label.getAttribute("data-text");
 
-                            if (input) input.style.opacity = "0";
-                            if (uploadBox) uploadBox.style.opacity = "0";
-                            if (controls) controls.style.opacity = "0";
+                            fields.forEach((f) => (f.style.opacity = "0"));
 
                             typeWriter(label, fullText, () => {
-                                if (input && input.type !== "hidden") {
-                                    input.style.transition =
-                                        "opacity 0.4s ease";
-                                    input.style.opacity = "1";
-                                    input.focus();
-                                }
-                                if (uploadBox) {
-                                    uploadBox.style.transition =
-                                        "opacity 0.4s ease";
-                                    uploadBox.style.opacity = "1";
-                                }
-                                if (controls) {
-                                    controls.style.transition =
-                                        "opacity 0.4s ease";
-                                    controls.style.opacity = "1";
-                                }
+                                fields.forEach((f) => {
+                                    f.style.transition = "opacity 0.4s ease";
+                                    f.style.opacity = "1";
+                                });
+                                const first = step.querySelector(
+                                    "input:not([type='hidden']), textarea, select",
+                                );
+                                if (first) first.focus();
                             });
                         }
                     } else {
@@ -446,7 +853,7 @@
             function navigateNext() {
                 const currentStep = steps[currentStepIdx];
                 const currentInput = currentStep.querySelector(
-                    "input[required], textarea[required]",
+                    "input[required], textarea[required], select[required]",
                 );
 
                 if (currentInput && !currentInput.checkValidity()) {
@@ -454,14 +861,23 @@
                     return;
                 }
 
-                if (currentStepIdx < steps.length - 1) {
-                    showStep(currentStepIdx + 1);
+                /* Leaving the presentation step with a non-framed choice clears the frame */
+                if (currentStep.querySelector("#presentation-select") && !isFramed()) {
+                    document.getElementById("frame-select").value = "";
+                }
+
+                let next = currentStepIdx + 1;
+                while (next < steps.length && stepSkipped(next)) next++;
+                if (next < steps.length) {
+                    showStep(next);
                 }
             }
 
             function navigatePrev() {
-                if (currentStepIdx > 0) {
-                    showStep(currentStepIdx - 1);
+                let prev = currentStepIdx - 1;
+                while (prev >= 0 && stepSkipped(prev)) prev--;
+                if (prev >= 0) {
+                    showStep(prev);
                 }
             }
 
@@ -506,8 +922,47 @@
                 }
             });
 
+            /* Live descriptions + preview photos */
+            document.getElementById("surface-select").addEventListener("change", (e) => {
+                document.getElementById("surface-desc").textContent =
+                    SURFACE_DESC[e.target.value] || "";
+            });
+
+            document.getElementById("presentation-select").addEventListener("change", (e) => {
+                document.getElementById("presentation-desc").textContent =
+                    PRESENTATION_DESC[e.target.value] || "";
+                setPreview(
+                    document.getElementById("presentation-preview"),
+                    PRESENTATION_IMG[e.target.value] || "",
+                );
+                refreshPricedLabels();
+            });
+
+            document.getElementById("frame-select").addEventListener("change", (e) => {
+                document.getElementById("frame-desc").textContent =
+                    FRAME_DESC[e.target.value] || "";
+                setPreview(
+                    document.getElementById("frame-preview"),
+                    FRAME_IMG[e.target.value] || "",
+                );
+                refreshCorners();
+            });
+
+            document.getElementById("corners-select").addEventListener("change", refreshCorners);
+            document.getElementById("signed-select").addEventListener("change", refreshSigned);
+
+            /* Keep priced labels fresh once a size is picked */
+            document.getElementById("size-select").addEventListener("change", refreshPricedLabels);
+
+            /* Entering the corners step enforces the Rounded rule */
+            const cornersStep = document.getElementById("corners-select").closest(".step");
+            new MutationObserver(() => {
+                if (cornersStep.classList.contains("active")) refreshCorners();
+            }).observe(cornersStep, { attributes: true, attributeFilter: ["class"] });
+
             form.addEventListener("submit", async (e) => {
                 e.preventDefault();
+                renderReview();
                 const data = new FormData(form);
 
                 try {
@@ -527,7 +982,6 @@
                             showStep(steps.length - 1);
                         }
                         form.reset();
-                        if (fileNameDisplay) fileNameDisplay.innerText = "";
                     } else {
                         const errorData = await response.json();
                         alert(
@@ -535,7 +989,7 @@
                                 ? errorData.errors
                                       .map((err) => err.message)
                                       .join(", ")
-                                : "Submission failed. File upload may require a premium account tier.",
+                                : "Submission failed. Please try again.",
                         );
                     }
                 } catch (error) {
